@@ -1,72 +1,53 @@
-# MacBook Pro in Three.js: A Dimensionally Accurate 3D Model
+<picture>
+  <source media="(min-width: 640px) and (prefers-color-scheme: dark)" srcset=".github/readme/banner-dark.svg">
+  <source media="(min-width: 640px) and (prefers-color-scheme: light)" srcset=".github/readme/banner-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/banner-dark-phone.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/readme/banner-light-phone.svg">
+  <img alt="MacBook Pro in Three.js: A laptop made of numbers. No 3D file, no pictures. One web page draws a MacBook Pro you can turn, open and close." src=".github/readme/banner-light.svg" width="100%">
+</picture>
 
-> A photoreal MacBook Pro 14 inch and 16 inch built entirely in code with Three.js. No external meshes, no texture files, no build step. One self-contained HTML file where every measurement traces back to Apple's published specification.
+<img alt="One HTML file" src=".github/readme/pill-one-html-file.svg" height="26"> <img alt="three.js" src=".github/readme/pill-three-js.svg" height="26"> <img alt="No build step" src=".github/readme/pill-no-build-step.svg" height="26"> <img alt="GLB for Blender" src=".github/readme/pill-glb-for-blender.svg" height="26">
 
-[![Three.js](https://img.shields.io/badge/Three.js-r169-000000?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org/)
-[![No Build Step](https://img.shields.io/badge/Build_Step-None-success?style=for-the-badge)](index.html)
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](index.html)
+<img alt="The laptop, half open, on a light floor. Everything is drawn by code: keys, screen, dock icons" src=".github/readme/hero.webp" width="100%">
 
-## What it does
+Everything in this picture is code: the light, the wallpaper, the icons, the letters on the keys. The page loads no model and no image.
 
-Most 3D laptop models on the web are downloaded meshes with baked textures. This one is generated procedurally at runtime: the enclosure, display, keyboard, trackpad, ports and hinge are all constructed from geometry defined in code, using real dimensions.
+## Start
 
-**One world unit equals one centimetre.** Every dimension in the `SPECS` object comes from Apple's published spec sheet, which is why the numbers look oddly precise. Do not round them.
+```bash
+git clone https://github.com/AnubhavChaturvedi-GitHub/macbook-pro-threejs.git
+open macbook-pro-threejs/index.html
+```
 
-## Run it
+Drag to turn. Move the slider to close the lid. The buttons change the size (14 or 16 inch) and the colour (Space Black or Silver). You need internet once, because three.js comes from a public server.
 
-Double-click `index.html`. That is the whole setup.
+<img alt="The page itself: the 16 inch laptop in silver, and the small panel with size, colour and lid angle" src=".github/readme/silver.webp" width="100%">
 
-It needs an internet connection because Three.js r169 loads from jsDelivr via an importmap. There is no build step, no server and no dependencies to install.
+## How it works
 
-## Files
+<picture>
+  <source media="(min-width: 640px) and (prefers-color-scheme: dark)" srcset=".github/readme/how-dark.svg">
+  <source media="(min-width: 640px) and (prefers-color-scheme: light)" srcset=".github/readme/how-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/how-dark-phone.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/readme/how-light-phone.svg">
+  <img alt="How it works: 1. Sizes: A small list holds both laptops, in centimetres. 2. Paint: Code paints the screen, the dock icons and all 78 key letters. 3. Build: The body is cut out, then keys, ports and hinge go in. 4. Move: One slider turns the lid from 0 to 130 degrees." src=".github/readme/how-light.svg" width="100%">
+</picture>
 
-| File | Purpose |
-|---|---|
-| `index.html` | The complete model and viewer, roughly 1,586 lines |
-| `MacBook Pro.glb` | Pre-exported GLB if you want the mesh in another tool |
-| `export-glb.js` | Console snippet that re-exports the GLB |
-| `export-receiver.py` | Small localhost sink that writes the exported GLB to disk |
+Want to change something? Open `index.html` and look for `SPECS`. One unit is one centimetre. Change a number, reload, and the whole laptop is built again.
 
-## Where things live in `index.html`
+## Take it into Blender
 
-| Around line | What is there |
-|---|---|
-| 149 | `SPECS`, the enclosure, display, trackpad and bezel dimensions for both sizes |
+`MacBook Pro.glb` (44 MB) has the 14 inch laptop in both colours. For your own export, start `python3 export-receiver.py`, open the page, and paste `export-glb.js` into the browser console. The file goes to your Desktop.
 
-Search for `SPECS` to find the single source of truth for every measurement. Change the size variant there and the whole model rebuilds.
+## Good to know
 
-## Exporting the GLB
+- **It looks right, but it is not a measuring tool.** The rounded edges make the 14 inch body about 2.6 mm too big on each side. Some small parts are measured by eye.
+- The clock on the screen always says 9:41, and the calendar icon always 29 July.
+- Stop `export-receiver.py` after the export. While it runs, any web page can send it a file.
+- This is a study, not connected to Apple. MacBook Pro and the Apple logo belong to Apple.
 
-1. Open `index.html` in a browser.
-2. Start the receiver: `python3 export-receiver.py`
-3. Paste the contents of `export-glb.js` into the browser console.
+There is no licence file yet. If you want to use the model in your own work, please ask in an issue. Built with [three.js](https://threejs.org) (MIT).
 
-The GLB is written next to the receiver script.
+---
 
-## Use cases
-
-- Product mockups and hero shots for websites
-- Learning procedural geometry in Three.js
-- A realistic prop for WebGL scenes and 3D portfolios
-- Source mesh for Blender, Spline or any GLB-compatible tool
-
-## Tech stack
-
-Three.js r169, vanilla JavaScript, WebGL, Python (export receiver only).
-
-## Contributing
-
-Pull requests welcome. If you adjust a dimension, cite the Apple spec page in the PR so accuracy stays verifiable.
-
-## License
-
-See the repository license file.
-
-## Author
-
-**Anubhav Chaturvedi**, founder of [NetHyTech](https://www.youtube.com/@NetHyTech), a developer community of 30,000+ members.
-
-[![YouTube](https://img.shields.io/badge/YouTube-NetHyTech-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@NetHyTech)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/anubhav-chaturvedi-/)
-
-If this project saved you time, a star on the repo helps other people find it.
+<sub>The disc on top is a row of still drawings and one line of CSS. <a href="https://github.com/AnubhavChaturvedi-GitHub">See how it moves</a>. Made by Anubhav Chaturvedi in Bengaluru, India · <a href="https://www.youtube.com/@NetHyTech">YouTube</a> · <a href="https://www.linkedin.com/in/anubhav-chaturvedi-/">LinkedIn</a></sub>
