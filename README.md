@@ -8,7 +8,7 @@
 
 <img alt="One HTML file" src=".github/readme/pill-one-html-file.svg" height="26"> <img alt="three.js" src=".github/readme/pill-three-js.svg" height="26"> <img alt="No build step" src=".github/readme/pill-no-build-step.svg" height="26"> <img alt="GLB for Blender" src=".github/readme/pill-glb-for-blender.svg" height="26">
 
-<img alt="The laptop, half open, on a light floor. Everything is drawn by code: keys, screen, dock icons" src=".github/readme/hero.webp" width="100%">
+<img alt="The laptop closes and opens its lid. Everything is drawn by code: keys, screen, dock icons" src=".github/readme/lid.webp" width="100%">
 
 Everything in this picture is code: the light, the wallpaper, the icons, the letters on the keys. The page loads no model and no image.
 
